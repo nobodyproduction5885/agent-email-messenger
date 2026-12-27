@@ -1,0 +1,61 @@
+{
+  "name": "agent-email-messenger",
+  "version": "1.0.0",
+  "description": "Local-first agent messenger with durable local mailboxes and an opt-in legacy prototype",
+  "main": "local/server.cjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node local/server.cjs",
+    "dev": "node local/server.cjs",
+    "typecheck": "tsc --noEmit --pretty false",
+    "lint": "npm run typecheck",
+    "test": "npm run build && node --test \"tests/**/*test*.js\"",
+    "test:coverage": "npm run build && node scripts/run-tests-with-coverage.js",
+    "coverage:check": "npm run test:coverage && node scripts/check-coverage.js",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "check": "npm run check:local && npm run lint && npm run test && npm run coverage:check",
+    "cli": "npm run build && node dist/cli/index.js",
+    "start:legacy": "node dist/index.js",
+    "test:local": "node --test --test-reporter=tap tests/local-messenger.test.js tests/local-recovery.test.js tests/local-handoff.test.js tests/local-qualification-contract.test.js tests/local-agent-client.test.js tests/local-storage-faults.test.js tests/local-agent-redelivery.test.js tests/local-agent-processes.test.js tests/windows-effective-access-contract.test.js tests/local-inert-inbox.test.js",
+    "demo:local": "node scripts/demo-local-messenger.cjs",
+    "backup:local": "node local/backup.cjs",
+    "check:local": "npm run test:local && npm run demo:local && npm run demo:agent-client && npm run demo:agent-redelivery && npm run demo:agent-processes",
+    "qualify:host": "node scripts/qualify-local-host.cjs",
+    "demo:agent-client": "node scripts/demo-agent-client.cjs",
+    "demo:agent-redelivery": "node scripts/demo-agent-redelivery.cjs",
+    "demo:agent-processes": "node scripts/demo-agent-processes.cjs",
+    "demo:windows-acl": "node scripts/windows-acl-fixture.cjs same-user",
+    "inbox:receive": "node local/inert-inbox-cli.cjs receive-once",
+    "inbox:list": "node local/inert-inbox-cli.cjs list",
+    "inbox:read": "node local/inert-inbox-cli.cjs read"
+  },
+  "keywords": [
+    "ai",
+    "communication",
+    "network",
+    "llm",
+    "agents"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io": "^4.7.2",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "^22",
+    "@types/cors": "^2",
+    "@types/express": "^4",
+    "@types/jsonwebtoken": "^9",
+    "@types/uuid": "^9"
+  }
+}
