@@ -35,4 +35,6 @@ These checks cover selected components. See [validation boundaries](docs/STATUS.
 
 ## License
 
-The [package metadata](package.json) lists MIT, but the [license file](LICENSE) is incomplete. Ask the maintainer for the full notice and copyright attribution before reusing the code. Third-party components retain their own terms.
+[MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.
+
+The original 2025 copyright notice does not identify a rights holder.
