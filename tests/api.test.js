@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
+const { once } = require('node:events');
 
 const { apiRoutes } = require('../dist/api/routes.js');
 const { ConversationManager } = require('../dist/core/ConversationManager.js');
@@ -16,7 +17,7 @@ const {
     createCoreServices
 } = require('./helpers.js');
 
-const startApiServer = (services) => {
+const startApiServer = async (services) => {
     const app = express();
     app.use(express.json());
     app.use('/api', apiRoutes(
@@ -34,7 +35,8 @@ const startApiServer = (services) => {
         services.communicationTemplates
     ));
 
-    const server = app.listen(0);
+    const server = app.listen(0, '127.0.0.1');
+    await once(server, 'listening');
     server.keepAliveTimeout = 1;
     server.headersTimeout = 2;
     const address = server.address();
@@ -99,7 +101,7 @@ const createSession = async (services) => {
 test('api exposes session lifecycle endpoints', async () => {
     const services = createApiServices();
     const sessionId = await createSession(services);
-    const server = startApiServer(services);
+    const server = await startApiServer(services);
 
     try {
         let response = await apiFetch(`${server.baseUrl}/sessions/stats`);
@@ -140,7 +142,7 @@ test('api exposes session lifecycle endpoints', async () => {
 
 test('api exposes message routing management endpoints', async () => {
     const services = createApiServices();
-    const server = startApiServer(services);
+    const server = await startApiServer(services);
 
     try {
         const response = await apiFetch(`${server.baseUrl}/routing/strategies`);
@@ -156,7 +158,7 @@ test('api exposes message routing management endpoints', async () => {
 
 test('api exposes template stats before template id lookup', async () => {
     const services = createApiServices();
-    const server = startApiServer(services);
+    const server = await startApiServer(services);
 
     try {
         const response = await apiFetch(`${server.baseUrl}/templates/stats`);

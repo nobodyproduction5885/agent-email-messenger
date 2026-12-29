@@ -27,7 +27,9 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-To check the API after building, run `node --test tests/api.test.js` with fictional mailboxes. The host qualification script and one local agent client test are absent. That limits `test:local`, `check:local` and `check`. A passing build leaves host access and message recovery unverified.
+Run `node --test tests/local-agent-client.test.js` to check client requests and error handling with a simulated transport. To check the API after building, run `node --test tests/api.test.js` with fictional mailboxes. The test server binds to an ephemeral port on the local loopback interface.
+
+The `test:local` suite also checks two host procedures, `Test-LocalQualification.ps1` and `Test-WindowsMailboxEffectiveAccess.ps1`. Both are absent from this checkout, as is the `qualify:host` runner. This limits `check:local` and `check`. Verify host access and message recovery separately.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
