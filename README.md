@@ -24,8 +24,10 @@ Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts]
 
 ```sh
 npm ci --ignore-scripts
-npm run build
+npm run check:public
 ```
+
+This command builds the source and tests the API, core, local client and handoff logic using synthetic inputs. It requires only this checkout and its declared dependencies.
 
 Run `node --test tests/local-agent-client.test.js` to check client requests and error handling with a simulated transport. To check the API after building, run `node --test tests/api.test.js` with fictional mailboxes. The test server binds to an ephemeral port on the local loopback interface.
 

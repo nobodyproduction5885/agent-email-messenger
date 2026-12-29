@@ -4,6 +4,7 @@
   "description": "Local-first agent messenger with durable local mailboxes and an opt-in legacy prototype",
   "main": "local/server.cjs",
   "scripts": {
+    "check:public": "npm run build && node --test tests/api.test.js tests/core.test.js tests/local-agent-client.test.js tests/local-handoff.test.js",
     "build": "tsc",
     "start": "node local/server.cjs",
     "dev": "node local/server.cjs",
