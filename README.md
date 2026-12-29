@@ -20,15 +20,17 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
 
+To check the API after building, run `node --test tests/api.test.js` with fictional mailboxes. The host qualification script and one local agent client test are absent. That limits `test:local`, `check:local` and `check`. A passing build leaves host access and message recovery unverified.
+
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-[MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.
+The [package metadata](package.json) lists MIT, but the [license file](LICENSE) is incomplete. Ask the maintainer for the full notice and copyright attribution before reusing the code. Third-party components retain their own terms.
