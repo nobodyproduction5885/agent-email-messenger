@@ -39,4 +39,4 @@ These checks cover selected components. See [validation boundaries](docs/STATUS.
 
 [MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.
 
-The original 2025 copyright notice does not identify a rights holder.
+Published by **Nobody Production**.
